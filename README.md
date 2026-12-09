@@ -17,6 +17,14 @@ This repository contains a recorded Unitree Go2 joint-state stream, a robot mode
 
 Install and source a ROS 2 environment with `rosbag2` (including the relevant SQLite3 or MCAP storage plugin), `robot_state_publisher`, `rviz2`, `rclpy`, and `sensor_msgs`. The recording was converted with ROS 2 Jazzy; other versions may require compatible rosbag2 plugins. Run the following commands from this repository's root in separate terminals, sourcing ROS 2 in each terminal.
 
+The Go2 URDF and meshes are provided by the Unitree ROS repository. If the `unitree_ros/` directory is missing, clone it into this folder:
+
+```bash
+git clone https://github.com/unitreerobotics/unitree_ros.git unitree_ros
+```
+
+The upstream Go2 URDF is at `unitree_ros/robots/go2_description/urdf/go2_description.urdf`; this repository's `go2_visualization.urdf` uses meshes from the same description directory.
+
 The URDF contains absolute mesh paths rooted at `/home/melodse/rosbags`. If your checkout is elsewhere, update those `file://` paths in `go2_visualization.urdf` to point to your checkout before starting RViz.
 
 1. Publish the robot description and transforms:
