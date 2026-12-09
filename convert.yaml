@@ -1,0 +1,4 @@
+output_bags:
+  - uri: go2_recording_02_mcap
+    storage_id: mcap
+    all: true
